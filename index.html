@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Casa Caminhão">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>Casa no Caminhão</title>
+</head>
+<body>
+<header class="top">
+  <h1 id="title">🚚 Compras</h1>
+  <button id="btnMenu" class="icon-btn" aria-label="Opções">⋯</button>
+</header>
+
+<main>
+  <section id="view-list" class="view">
+    <div class="filters">
+      <input id="search" type="search" placeholder="Buscar item, loja…">
+      <select id="fCat"></select>
+      <select id="fStatus"></select>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <section id="view-summary" class="view" hidden>
+    <div class="cards">
+      <div class="card big"><span>Gasto</span><b id="sSpent">–</b></div>
+      <div class="card"><span>A comprar</span><b id="sPlanned">–</b></div>
+      <div class="card"><span>Itens</span><b id="sCount">–</b></div>
+    </div>
+    <div class="panel">
+      <div class="row">
+        <label for="totalBudget">Orçamento geral da obra</label>
+        <input id="totalBudget" type="text" inputmode="decimal" placeholder="R$ 0,00">
+      </div>
+      <div class="bar"><i id="budgetBar"></i></div>
+      <small id="budgetTxt"></small>
+    </div>
+    <div class="panel"><h2>Gasto por categoria</h2><div id="chCat"></div></div>
+    <div class="panel"><h2>Gasto por mês</h2><div id="chMonth"></div></div>
+    <div class="panel"><h2>Maiores gastos</h2><div id="chTop"></div></div>
+  </section>
+</main>
+
+<button id="fab" class="fab" aria-label="Nova compra">＋</button>
+
+<nav class="tabs">
+  <button data-view="list" class="on"><span>🧾</span>Compras</button>
+  <button data-view="summary"><span>📊</span>Resumo</button>
+</nav>
+
+<div id="sheet" class="sheet" hidden>
+  <form id="form" class="sheet-body" autocomplete="off">
+    <div class="sheet-head">
+      <h2 id="formTitle">Nova compra</h2>
+      <button type="button" id="btnClose" class="icon-btn" aria-label="Fechar">✕</button>
+    </div>
+    <label>Item
+      <input id="fItem" required placeholder="Ex.: Manta térmica">
+    </label>
+    <div class="grid2">
+      <label>Data da compra
+        <input id="fDate" type="date" required>
+      </label>
+      <label>Categoria
+        <select id="fCatSel" required></select>
+      </label>
+    </div>
+    <div class="grid3">
+      <label>Qtd
+        <input id="fQty" type="number" inputmode="decimal" min="0" step="any" value="1" required>
+      </label>
+      <label>Valor unit. (R$)
+        <input id="fPrice" type="number" inputmode="decimal" min="0" step="0.01" required>
+      </label>
+      <label>Total
+        <input id="fTotal" readonly tabindex="-1">
+      </label>
+    </div>
+    <div class="grid2">
+      <label>Orçado (R$)
+        <input id="fBudget" type="number" inputmode="decimal" min="0" step="0.01" placeholder="opcional">
+      </label>
+      <label>Status
+        <select id="fStatusSel"></select>
+      </label>
+    </div>
+    <div class="grid2">
+      <label>Loja / fornecedor
+        <input id="fStore">
+      </label>
+      <label>Pagamento
+        <select id="fPay"></select>
+      </label>
+    </div>
+    <label>Observações / link
+      <textarea id="fNotes" rows="2"></textarea>
+    </label>
+    <div class="actions">
+      <button type="button" id="btnDel" class="danger" hidden>Excluir</button>
+      <button type="submit" class="primary">Salvar</button>
+    </div>
+  </form>
+</div>
+
+<div id="menu" class="sheet" hidden>
+  <div class="sheet-body">
+    <div class="sheet-head"><h2>Opções</h2><button type="button" id="menuClose" class="icon-btn">✕</button></div>
+    <button class="menu-item" id="mExport">⬇️ Exportar backup / Excel (CSV)</button>
+    <button class="menu-item" id="mImport">⬆️ Importar backup (JSON)</button>
+    <button class="menu-item" id="mBackup">💾 Salvar backup (JSON)</button>
+    <button class="menu-item danger" id="mClear">🗑️ Apagar todos os dados</button>
+    <input id="fileIn" type="file" accept="application/json" hidden>
+    <small>Os dados ficam só neste aparelho. Faça backup de vez em quando.</small>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
