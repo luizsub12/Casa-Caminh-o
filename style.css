@@ -58,6 +58,10 @@ input[readonly]{background:#eef2f4;font-weight:600}
 .sheet-head h2{margin:0;font-size:1.15rem}
 .sheet-body label{display:block;font-size:.8rem;font-weight:600;color:var(--mut);margin-bottom:10px}
 .sheet-body label input,.sheet-body label select,.sheet-body label textarea{margin-top:4px;color:var(--txt);font-weight:400}
+.grid-buyer{display:grid;grid-template-columns:1fr 80px;gap:10px}
+input[type=color]{padding:3px;height:44px;cursor:pointer}
+.item{border-left:6px solid var(--c,#cbd5e1)}
+.who{display:inline-block;font-size:.7rem;font-weight:600;padding:2px 8px;border-radius:99px;color:#fff;background:var(--c,#64748b);margin:3px 0 0 4px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid3{display:grid;grid-template-columns:.7fr 1.2fr 1.2fr;gap:10px}
 .actions{display:flex;gap:10px;margin-top:6px}
@@ -67,3 +71,14 @@ button.primary{background:var(--pri);color:#fff}
 button.danger{background:#fee2e2;color:#b91c1c}
 .menu-item{display:block;width:100%;text-align:left;padding:14px 4px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit}
 .menu-item.danger{color:#b91c1c;background:none}
+.sheet-body small{display:block;color:var(--mut);margin-top:8px}
+.banner{background:#fff7ed;border:1px solid #fdba74;color:#9a3412;padding:10px 12px;border-radius:12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem}
+.banner[hidden]{display:none}
+.banner button{border:0;background:#f97316;color:#fff;font:600 .85rem inherit;padding:8px 12px;border-radius:10px;white-space:nowrap}
+.val small{display:block;font-weight:400;font-size:.7rem}
+.val small.ok{color:var(--ok)}.val small.over{color:var(--warn);font-weight:700}
+.badge.late{background:#fee2e2;color:#b91c1c;margin-left:4px}
+.badge.prio-Alta{background:#fee2e2;color:#b91c1c}.badge.prio-Media{background:#fef3c7;color:#92400e}.badge.prio-Baixa{background:#e0f2fe;color:#0369a1}
+.buy-btn{display:block;width:100%;margin:-4px 0 12px;padding:10px;border:1px dashed var(--pri);border-radius:12px;background:#f0fdfa;color:var(--pri-d);font:600 .9rem inherit}
+.panel small+small{margin-top:2px;font-weight:600;color:var(--txt)}
+.tabs button{font-size:.7rem}

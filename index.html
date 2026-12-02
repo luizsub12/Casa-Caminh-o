@@ -22,19 +22,28 @@
 
 <main>
   <section id="view-list" class="view">
+    <div id="backupBanner" class="banner" hidden>💾 Faça um backup dos seus dados. <button id="bnBackup">Salvar agora</button></div>
     <div class="filters">
-      <input id="search" type="search" placeholder="Buscar item, loja…">
+      <input id="search" type="search" placeholder="Buscar item ou observação…">
       <select id="fCat"></select>
       <select id="fStatus"></select>
+      <select id="fBuyer2"></select>
     </div>
     <div id="list"></div>
+  </section>
+
+  <section id="view-plan" class="view" hidden>
+    <div class="cards">
+      <div class="card big"><span>Total planejado (a comprar)</span><b id="pTotal">–</b></div>
+    </div>
+    <div id="planList"></div>
   </section>
 
   <section id="view-summary" class="view" hidden>
     <div class="cards">
       <div class="card big"><span>Gasto</span><b id="sSpent">–</b></div>
-      <div class="card"><span>A comprar</span><b id="sPlanned">–</b></div>
-      <div class="card"><span>Itens</span><b id="sCount">–</b></div>
+      <div class="card"><span>A comprar (planejado)</span><b id="sPlanned">–</b></div>
+      <div class="card"><span>Itens comprados</span><b id="sCount">–</b></div>
     </div>
     <div class="panel">
       <div class="row">
@@ -43,8 +52,10 @@
       </div>
       <div class="bar"><i id="budgetBar"></i></div>
       <small id="budgetTxt"></small>
+      <small id="budgetTxt2"></small>
     </div>
     <div class="panel"><h2>Gasto por categoria</h2><div id="chCat"></div></div>
+    <div class="panel"><h2>Gasto por pessoa</h2><div id="chPeople"></div></div>
     <div class="panel"><h2>Gasto por mês</h2><div id="chMonth"></div></div>
     <div class="panel"><h2>Maiores gastos</h2><div id="chTop"></div></div>
   </section>
@@ -54,6 +65,7 @@
 
 <nav class="tabs">
   <button data-view="list" class="on"><span>🧾</span>Compras</button>
+  <button data-view="plan"><span>🗓️</span>Planejadas</button>
   <button data-view="summary"><span>📊</span>Resumo</button>
 </nav>
 
@@ -67,38 +79,42 @@
       <input id="fItem" required placeholder="Ex.: Manta térmica">
     </label>
     <div class="grid2">
-      <label>Data da compra
+      <label>Status
+        <select id="fStatusSel"></select>
+      </label>
+      <label id="lDate"><span id="lDateTxt">Data da compra</span>
         <input id="fDate" type="date" required>
       </label>
+    </div>
+    <div class="grid2">
       <label>Categoria
         <select id="fCatSel" required></select>
+      </label>
+      <label id="lPrio" hidden>Prioridade
+        <select id="fPrio"></select>
       </label>
     </div>
     <div class="grid3">
       <label>Qtd
-        <input id="fQty" type="number" inputmode="decimal" min="0" step="any" value="1" required>
+        <input id="fQty" type="number" inputmode="decimal" min="0.01" step="any" value="1" required>
       </label>
-      <label>Valor unit. (R$)
+      <label><span id="lPriceTxt">Valor unit. (R$)</span>
         <input id="fPrice" type="number" inputmode="decimal" min="0" step="0.01" required>
       </label>
       <label>Total
         <input id="fTotal" readonly tabindex="-1">
       </label>
     </div>
-    <div class="grid2">
-      <label>Orçado (R$)
-        <input id="fBudget" type="number" inputmode="decimal" min="0" step="0.01" placeholder="opcional">
+    <label>Orçado (R$)
+      <input id="fBudget" type="number" inputmode="decimal" min="0" step="0.01" placeholder="opcional">
+    </label>
+    <div class="grid-buyer">
+      <label>Quem comprou
+        <input id="fBuyer" list="buyers" placeholder="Nome">
+        <datalist id="buyers"></datalist>
       </label>
-      <label>Status
-        <select id="fStatusSel"></select>
-      </label>
-    </div>
-    <div class="grid2">
-      <label>Loja / fornecedor
-        <input id="fStore">
-      </label>
-      <label>Pagamento
-        <select id="fPay"></select>
+      <label>Cor
+        <input id="fColor" type="color" value="#0f766e">
       </label>
     </div>
     <label>Observações / link
@@ -119,6 +135,7 @@
     <button class="menu-item" id="mBackup">💾 Salvar backup (JSON)</button>
     <button class="menu-item danger" id="mClear">🗑️ Apagar todos os dados</button>
     <input id="fileIn" type="file" accept="application/json" hidden>
+    <small id="lastBackup"></small>
     <small>Os dados ficam só neste aparelho. Faça backup de vez em quando.</small>
   </div>
 </div>
