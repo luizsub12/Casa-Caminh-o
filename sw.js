@@ -1,4 +1,4 @@
-const CACHE = "casa-caminhao-v2";
+const CACHE = "casa-v9";
 const FILES = ["./", "index.html", "style.css", "app.js", "manifest.json", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png"];
 
 self.addEventListener("install", e => {

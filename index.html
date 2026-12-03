@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#be185d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Casa Caminhão">
+<meta name="apple-mobile-web-app-title" content="Minha Casa">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="style.css">
-<title>Casa no Caminhão</title>
+<title>Minha Casa</title>
 </head>
 <body>
 <header class="top">
-  <h1 id="title">🚚 Compras</h1>
+  <h1 id="title">🏠 Compras</h1>
   <button id="btnMenu" class="icon-btn" aria-label="Opções">⋯</button>
 </header>
 
@@ -54,7 +54,7 @@
       <small id="budgetTxt"></small>
       <small id="budgetTxt2"></small>
     </div>
-    <div class="panel"><h2>Gasto por categoria</h2><div id="chCat"></div></div>
+    <div class="panel"><h2>Gasto por cômodo</h2><div id="chCat"></div></div>
     <div class="panel"><h2>Gasto por pessoa</h2><div id="chPeople"></div></div>
     <div class="panel"><h2>Gasto por mês</h2><div id="chMonth"></div></div>
     <div class="panel"><h2>Maiores gastos</h2><div id="chTop"></div></div>
@@ -76,7 +76,7 @@
       <button type="button" id="btnClose" class="icon-btn" aria-label="Fechar">✕</button>
     </div>
     <label>Item
-      <input id="fItem" required placeholder="Ex.: Manta térmica">
+      <input id="fItem" required placeholder="Ex.: Sofá, geladeira, tinta">
     </label>
     <div class="grid2">
       <label>Status
@@ -87,7 +87,7 @@
       </label>
     </div>
     <div class="grid2">
-      <label>Categoria
+      <label>Cômodo
         <select id="fCatSel" required></select>
       </label>
       <label id="lPrio" hidden>Prioridade
@@ -108,13 +108,13 @@
     <label>Orçado (R$)
       <input id="fBudget" type="number" inputmode="decimal" min="0" step="0.01" placeholder="opcional">
     </label>
-    <div class="grid-buyer">
+    <div class="grid-buyer" id="buyerRow">
       <label>Quem comprou
         <input id="fBuyer" list="buyers" placeholder="Nome">
         <datalist id="buyers"></datalist>
       </label>
       <label>Cor
-        <input id="fColor" type="color" value="#0f766e">
+        <input id="fColor" type="color" value="#be185d">
       </label>
     </div>
     <label>Observações / link
@@ -130,13 +130,32 @@
 <div id="menu" class="sheet" hidden>
   <div class="sheet-body">
     <div class="sheet-head"><h2>Opções</h2><button type="button" id="menuClose" class="icon-btn">✕</button></div>
-    <button class="menu-item" id="mExport">⬇️ Exportar backup / Excel (CSV)</button>
+    <button class="menu-item" id="mCats">🏷️ Cômodos (nomes e ícones)</button>
+    <button class="menu-item" id="mExport">⬇️ Exportar lista (CSV)</button>
     <button class="menu-item" id="mImport">⬆️ Importar backup (JSON)</button>
     <button class="menu-item" id="mBackup">💾 Salvar backup (JSON)</button>
     <button class="menu-item danger" id="mClear">🗑️ Apagar todos os dados</button>
     <input id="fileIn" type="file" accept="application/json" hidden>
     <small id="lastBackup"></small>
     <small>Os dados ficam só neste aparelho. Faça backup de vez em quando.</small>
+  </div>
+</div>
+
+<div id="catSheet" class="sheet" hidden>
+  <div class="sheet-body">
+    <div class="sheet-head"><h2>Cômodos</h2><button type="button" id="catClose" class="icon-btn" aria-label="Fechar">✕</button></div>
+    <small>Toque no ícone para trocar por um emoji ou uma foto. Edite o nome direto no campo.</small>
+    <div id="catList"></div>
+    <button type="button" id="catAdd" class="primary catadd">＋ Novo cômodo</button>
+  </div>
+</div>
+
+<div id="iconSheet" class="sheet" hidden>
+  <div class="sheet-body">
+    <div class="sheet-head"><h2>Escolher ícone</h2><button type="button" id="iconClose" class="icon-btn" aria-label="Fechar">✕</button></div>
+    <div id="iconGrid" class="icongrid"></div>
+    <button type="button" id="iconPhoto" class="menu-item">📷 Usar uma foto / imagem</button>
+    <input id="photoIn" type="file" accept="image/*" hidden>
   </div>
 </div>
 
