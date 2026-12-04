@@ -17,7 +17,10 @@
 <body>
 <header class="top">
   <h1 id="title">🏠 Compras</h1>
-  <button id="btnMenu" class="icon-btn" aria-label="Opções">⋯</button>
+  <div class="hdr-r">
+    <button id="syncState" class="icon-btn sync-btn" aria-label="Sincronização" hidden></button>
+    <button id="btnMenu" class="icon-btn" aria-label="Opções">⋯</button>
+  </div>
 </header>
 
 <main>
@@ -130,6 +133,7 @@
 <div id="menu" class="sheet" hidden>
   <div class="sheet-body">
     <div class="sheet-head"><h2>Opções</h2><button type="button" id="menuClose" class="icon-btn">✕</button></div>
+    <button class="menu-item" id="mSync">☁️ Sincronização online (Google)</button>
     <button class="menu-item" id="mCats">🏷️ Cômodos (nomes e ícones)</button>
     <button class="menu-item" id="mExport">⬇️ Exportar lista (CSV)</button>
     <button class="menu-item" id="mImport">⬆️ Importar backup (JSON)</button>
@@ -137,7 +141,7 @@
     <button class="menu-item danger" id="mClear">🗑️ Apagar todos os dados</button>
     <input id="fileIn" type="file" accept="application/json" hidden>
     <small id="lastBackup"></small>
-    <small>Os dados ficam só neste aparelho. Faça backup de vez em quando.</small>
+    <small>Sem a sincronização online, os dados ficam só neste aparelho. Faça backup de vez em quando.</small>
   </div>
 </div>
 
@@ -159,6 +163,24 @@
   </div>
 </div>
 
+<div id="syncSheet" class="sheet" hidden>
+  <div class="sheet-body">
+    <div class="sheet-head"><h2>Sincronização online</h2><button type="button" id="syClose" class="icon-btn" aria-label="Fechar">✕</button></div>
+    <small>Os dados vão para uma planilha do Google e todos os aparelhos conectados veem as mesmas compras.</small>
+    <label>Link do script (termina em /exec)
+      <input id="syUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+    </label>
+    <label>Chave
+      <input id="syKey" type="text" autocomplete="off" autocapitalize="off">
+    </label>
+    <small id="syStatus"></small>
+    <button type="button" id="sySave" class="primary catadd">Conectar e sincronizar</button>
+    <button type="button" id="syNow" class="menu-item" hidden>🔄 Sincronizar agora</button>
+    <button type="button" id="syOff" class="menu-item danger" hidden>Desconectar</button>
+  </div>
+</div>
+
 <script src="app.js"></script>
+<script src="sync.js"></script>
 </body>
 </html>

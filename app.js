@@ -33,7 +33,7 @@ const STATUS = ["Planejado", "Comprado", "Entregue", "Instalado"];
 const BOUGHT = STATUS.slice(1);
 const PRIO = ["Alta", "Média", "Baixa"];
 const KEY = "casaCaminhao.v1";
-const MODALS = ["sheet", "menu", "catSheet", "iconSheet"];
+const MODALS = ["sheet", "menu", "catSheet", "iconSheet", "syncSheet"];
 
 const $ = id => document.getElementById(id);
 const brl = n => (n || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -65,7 +65,7 @@ function clean(items, cats) {
       budget: p.budget == null || p.budget === "" || !isFinite(+p.budget) ? null : Math.max(0, +p.budget),
       status: STATUS.includes(p.status) ? p.status : "Comprado",
       prio: PRIO.includes(p.prio) ? p.prio : "Média",
-      buyer: p.buyer ? String(p.buyer) : "", notes: p.notes ? String(p.notes) : ""
+      buyer: p.buyer ? String(p.buyer) : "", notes: p.notes ? String(p.notes) : "", upd: +p.upd > 0 ? +p.upd : 0
     };
   });
 }
@@ -84,12 +84,13 @@ function load() {
   } catch { return { items: [], budget: 0, people: cleanPeople(), lastBackup: "", lastCat: "", cats: cleanCats(), catsV: CATS_VER }; }
 }
 let db = load();
-function save() {
+function save(quiet) {
   // remove pessoas que não aparecem em nenhuma compra (ex.: nome digitado errado)
   const used = new Set(db.items.map(p => p.buyer));
   Object.keys(db.people).forEach(n => { if (!used.has(n)) delete db.people[n]; });
   try { localStorage.setItem(KEY, JSON.stringify(db)); }
   catch { alert("Não foi possível salvar os dados neste navegador (modo privado ou sem espaço)."); }
+  if (!quiet) window.__afterSave?.();
 }
 
 function fillSelect(el, opts, first) {
@@ -272,12 +273,13 @@ $("form").addEventListener("submit", e => {
   if (!planned && !p.date) p.date = today();
   if (p.buyer) db.people[p.buyer] = $("fColor").value;
   db.lastCat = p.cat;
-  if (editing) db.items[db.items.indexOf(editing)] = p; else db.items.push(p);
+  const at = editing ? db.items.findIndex(x => x.id === editing.id) : -1;
+  if (at >= 0) db.items[at] = p; else db.items.push(p);
   save(); render(); $("sheet").hidden = true;
 });
 $("btnDel").onclick = () => {
   if (editing && confirm(`Excluir "${editing.item}"?`)) {
-    db.items = db.items.filter(p => p !== editing); save(); render(); $("sheet").hidden = true;
+    db.items = db.items.filter(p => p.id !== editing.id); save(); render(); $("sheet").hidden = true;
   }
 };
 $("btnClose").onclick = () => $("sheet").hidden = true;
@@ -291,6 +293,27 @@ $("list").addEventListener("click", itemClick);
 $("planList").addEventListener("click", itemClick);
 MODALS.forEach(id => $(id).addEventListener("click", e => { if (e.target.id === id) $(id).hidden = true; }));
 document.addEventListener("keydown", e => { if (e.key === "Escape") MODALS.forEach(id => $(id).hidden = true); });
+
+// Botão Voltar (Android/navegador) fecha a janela aberta em vez de sair do app.
+// Cada janela aberta ocupa uma entrada no histórico; "order" guarda a ordem de abertura.
+{
+  let order = [], depth = 0, busy = false, target = 0, tm = 0;
+  const reconcile = () => {
+    if (busy) return;
+    if (order.length > depth) { while (depth < order.length) { history.pushState({ modal: 1 }, ""); depth++; } }
+    else if (order.length < depth) { busy = true; target = order.length; history.go(target - depth); }
+  };
+  const obs = new MutationObserver(() => {
+    order = order.filter(id => !$(id).hidden);
+    MODALS.forEach(id => { if (!$(id).hidden && !order.includes(id)) order.push(id); });
+    clearTimeout(tm); tm = setTimeout(reconcile, 0);
+  });
+  MODALS.forEach(id => obs.observe($(id), { attributes: true, attributeFilter: ["hidden"] }));
+  window.addEventListener("popstate", () => {
+    if (busy) { busy = false; depth = target; reconcile(); return; }
+    if (depth > 0) { depth--; const id = order.pop(); if (id) $(id).hidden = true; }
+  });
+}
 ["search", "fCat", "fStatus", "fBuyer2"].forEach(i => $(i).addEventListener("input", renderList));
 
 $("totalBudget").addEventListener("focus", e => e.target.value = db.budget || "");
@@ -360,7 +383,8 @@ $("fileIn").onchange = async e => {
   e.target.value = "";
 };
 $("mClear").onclick = () => {
-  if (confirm("Apagar TODAS as compras? Isso não pode ser desfeito. (Faça um backup antes.)")) {
+  if (confirm("Apagar TODAS as compras? Isso não pode ser desfeito. (Faça um backup antes.)" +
+    (window.syncOn?.() ? "\nA sincronização online também apagará na planilha e nos outros aparelhos." : ""))) {
     db = { items: [], budget: 0, people: cleanPeople(), lastBackup: db.lastBackup, lastCat: "", cats: db.cats, catsV: CATS_VER }; save(); render(); $("menu").hidden = true;
   }
 };

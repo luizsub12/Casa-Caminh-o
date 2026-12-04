@@ -5,6 +5,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:16px/1
 .top h1{margin:0;font-size:1.2rem}
 .icon-btn{background:none;border:0;color:inherit;font-size:1.5rem;width:40px;height:40px;border-radius:50%}
 .sheet .icon-btn{color:var(--txt)}
+.hdr-r{display:flex;align-items:center;gap:4px}
+.sync-btn{width:auto;font-size:.85rem;padding:0 10px;background:rgba(255,255,255,.2)}
 main{max-width:720px;margin:0 auto;padding:12px 12px calc(150px + env(safe-area-inset-bottom))}
 .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .filters input{grid-column:1/-1}
